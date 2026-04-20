@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aduab Technologies — Autonomous AI Workforce</title>
+<meta name="description" content="Aduab builds intelligent agent teams that execute real work across customer service, marketing, and operations. Voice agents, digital workers, and autonomous systems that run 24/7." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- Reset & tokens ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+:root {
+  --amber: #f5a720;
+  --amber-dim: #c8861a;
+  --amber-glow: rgba(245, 167, 32, 0.35);
+  --ink: #0a0a0a;
+  --ink-soft: #151515;
+  --ink-line: #1f1f1f;
+  --paper: #fafaf7;
+  --paper-dim: #e8e6dd;
+  --mute: #8a8a84;
+  --mute-2: #5a5a55;
+
+  --f-display: "Fraunces", "Times New Roman", serif;
+  --f-body: "Inter Tight", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --grid-gap: clamp(12px, 2vw, 24px);
+  --pad-x: clamp(20px, 5vw, 80px);
+}
+
+body {
+  font-family: var(--f-body);
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.5;
+  overflow-x: hidden;
+  cursor: auto;
+}
+
+/* ambient grain */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.95 0 0 0 0 0.9 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Typography primitives ---------- */
+.mono { font-family: var(--f-mono); font-weight: 400; letter-spacing: 0.02em; }
+.caps { text-transform: uppercase; letter-spacing: 0.16em; font-size: 11px; font-weight: 500; }
+.serif-it { font-family: var(--f-display); font-style: italic; font-weight: 400; font-variation-settings: "opsz" 144; }
+
+::selection { background: var(--amber); color: var(--ink); }
+
+/* ---------- Marker line ---------- */
+.marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.marker::before {
+  content: "";
+  width: 28px; height: 1px;
+  background: var(--amber);
+}
+
+/* ---------- NAV ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  background: rgba(10,10,10,0.6);
+  border-bottom: 1px solid transparent;
+  transition: border-color .35s ease, background .35s ease;
+}
+.nav.scrolled { border-bottom-color: var(--ink-line); background: rgba(10,10,10,0.85); }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--paper);
+}
+.brand-mark {
+  width: 34px; height: 34px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.brand-mark svg { width: 100%; height: 100%; }
+.brand-name {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 20px;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.01em;
+}
+.brand-name span { color: var(--amber); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--paper);
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity .25s, color .25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute; left: 0; bottom: -6px;
+  height: 1px; width: 0;
+  background: var(--amber);
+  transition: width .35s cubic-bezier(.2,.8,.2,1);
+}
+.nav-links a:hover { opacity: 1; color: var(--amber); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 10px 18px;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  text-decoration: none;
+  transition: all .3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-cta:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.nav-cta::after {
+  content: "→";
+  transition: transform .3s ease;
+}
+.nav-cta:hover::after { transform: translateX(4px); }
+
+.burger { display: none; background: none; border: none; color: var(--paper); cursor: pointer; padding: 8px; }
+.burger svg { width: 24px; height: 24px; }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 140px var(--pad-x) 80px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  overflow: hidden;
+}
+
+/* grid backdrop */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--ink-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, black 30%, transparent 75%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-amber-blob {
+  position: absolute;
+  top: -10%;
+  right: -15%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(circle at 50% 50%, var(--amber-glow), transparent 60%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  animation: float 14s ease-in-out infinite alternate;
+}
+@keyframes float {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(-30px, 40px) scale(1.08); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: end;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-left { display: flex; flex-direction: column; gap: 28px; }
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--ink-line);
+  background: rgba(245, 167, 32, 0.08);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+}
+.tag-chip .dot {
+  width: 6px; height: 6px;
+  background: var(--amber);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--amber); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 6px transparent; }
+}
+
+.hero-title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 144;
+}
+.hero-title .it {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--amber);
+}
+.hero-title .outline {
+  -webkit-text-stroke: 1.5px var(--paper);
+  color: transparent;
+  font-weight: 600;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .line > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: rise 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero-title .line:nth-child(1) > span { animation-delay: .15s; }
+.hero-title .line:nth-child(2) > span { animation-delay: .3s; }
+.hero-title .line:nth-child(3) > span { animation-delay: .45s; }
+@keyframes rise { to { transform: translateY(0); } }
+
+.hero-lede {
+  max-width: 560px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  color: rgba(250,250,247,0.72);
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 1s ease .75s forwards;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease .9s forwards;
+}
+
+.btn-primary {
+  padding: 16px 28px;
+  background: var(--amber);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s ease;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform: translateX(-101%);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  z-index: 0;
+}
+.btn-primary > * { position: relative; z-index: 1; }
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-ghost {
+  padding: 16px 24px;
+  background: transparent;
+  color: var(--paper);
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(250,250,247,0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all .3s ease;
+}
+.btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+/* right side: agent status panel */
+.hero-right {
+  position: relative;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(245,167,32,0.04), rgba(245,167,32,0) 80%);
+  border: 1px solid var(--ink-line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.05s forwards;
+}
+.hero-right::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 40px; height: 40px;
+  border-top: 2px solid var(--amber);
+  border-left: 2px solid var(--amber);
+}
+.hero-right::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 40px; height: 40px;
+  border-bottom: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+}
+.panel-head .live {
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.panel-head .live::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--amber);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+.agent-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--ink-line);
+  transition: background .3s;
+}
+.agent-row:last-child { border-bottom: none; }
+.agent-row:hover { background: rgba(245,167,32,0.03); }
+
+.agent-icon {
+  width: 36px; height: 36px;
+  border: 1px solid var(--ink-line);
+  display: grid;
+  place-items: center;
+  color: var(--amber);
+}
+.agent-icon svg { width: 18px; height: 18px; }
+
+.agent-info .name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.agent-info .task {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+
+.agent-metric {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--amber);
+  text-align: right;
+}
+.agent-metric .n {
+  display: block;
+  font-size: 18px;
+  color: var(--paper);
+  font-weight: 500;
+}
+
+/* running ticker under hero */
+.ticker {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  padding: 20px 0;
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+.ticker-track {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  animation: ticker 40s linear infinite;
+  padding-right: 60px;
+}
+.ticker span {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 36px);
+  color: var(--paper);
+  opacity: 0.75;
+  font-variation-settings: "opsz" 144;
+}
+.ticker span.alt { color: var(--amber); opacity: 1; }
+.ticker span::after {
+  content: "✦";
+  margin-left: 60px;
+  color: var(--amber);
+  font-style: normal;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- SECTION BASE ---------- */
+.section {
+  position: relative;
+  padding: clamp(80px, 12vw, 160px) var(--pad-x);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+  align-items: end;
+}
+.section-title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(36px, 5.5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144;
+}
+.section-title .it { font-style: italic; color: var(--amber); font-weight: 300; }
+.section-desc {
+  font-size: clamp(15px, 1.2vw, 17px);
+  color: rgba(250,250,247,0.68);
+  line-height: 1.65;
+  max-width: 480px;
+  justify-self: end;
+}
+
+/* ---------- Capabilities numbered list ---------- */
+.cap-list { display: flex; flex-direction: column; }
+
+.cap-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1.2fr) minmax(0, 2fr) auto;
+  gap: 40px;
+  padding: 36px 0;
+  border-top: 1px solid var(--ink-line);
+  align-items: center;
+  cursor: pointer;
+  transition: background .4s ease, padding .4s ease;
+  position: relative;
+}
+.cap-row:last-child { border-bottom: 1px solid var(--ink-line); }
+.cap-row::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(245,167,32,0.08), transparent);
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.cap-row:hover::before { width: 100%; }
+.cap-row:hover { padding-left: 20px; }
+.cap-row:hover .cap-num { color: var(--amber); }
+.cap-row:hover .cap-arrow { transform: translate(6px, -6px); color: var(--amber); }
+
+.cap-num {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  color: var(--mute);
+  transition: color .3s;
+}
+.cap-title {
+  font-family: var(--f-display);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+  line-height: 1.1;
+}
+.cap-title em { font-style: italic; color: var(--amber); font-weight: 400; }
+
+.cap-desc {
+  font-size: 14.5px;
+  color: rgba(250,250,247,0.65);
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.cap-arrow {
+  color: var(--paper);
+  font-size: 22px;
+  transition: transform .4s, color .4s;
+}
+
+/* ---------- Services grid (cards) ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+.svc-card {
+  position: relative;
+  padding: 32px;
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 320px;
+  overflow: hidden;
+  transition: border-color .35s, transform .35s;
+}
+.svc-card:hover { border-color: var(--amber); transform: translateY(-4px); }
+.svc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(245,167,32,0.12), transparent 40%);
+  opacity: 0;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+.svc-card:hover::after { opacity: 1; }
+
+.svc-card.feature { grid-column: span 7; min-height: 420px; }
+.svc-card.small { grid-column: span 5; }
+.svc-card.third { grid-column: span 4; }
+.svc-card.wide { grid-column: span 8; }
+
+.svc-head { display: flex; justify-content: space-between; align-items: start; }
+.svc-id { font-family: var(--f-mono); font-size: 11px; color: var(--mute); letter-spacing: 0.12em; text-transform: uppercase; }
+.svc-icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--amber);
+  display: grid; place-items: center;
+  color: var(--amber);
+}
+.svc-icon svg { width: 22px; height: 22px; }
+
+.svc-title {
+  font-family: var(--f-display);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-top: auto;
+}
+.svc-title em { color: var(--amber); font-style: italic; font-weight: 300; }
+
+.svc-body {
+  font-size: 14.5px;
+  color: rgba(250,250,247,0.65);
+  line-height: 1.6;
+}
+
+.svc-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.svc-tag {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid var(--ink-line);
+  color: rgba(250,250,247,0.8);
+}
+
+/* ---------- PROCESS FLOW ---------- */
+.process {
+  background: var(--paper);
+  color: var(--ink);
+  margin-top: 0;
+}
+.process .section-title { color: var(--ink); }
+.process .section-title .it { color: var(--amber); }
+.process .section-desc { color: var(--mute-2); }
+.process .marker { color: var(--ink); }
+.process .marker::before { background: var(--ink); }
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+.step {
+  padding: 40px 28px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background .35s;
+  cursor: default;
+}
+.step:hover { background: var(--amber); }
+.step:hover .step-desc { color: var(--ink); }
+
+.step-num {
+  font-family: var(--f-display);
+  font-size: 72px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+.step-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.step-title {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.step-desc {
+  font-size: 13.5px;
+  color: var(--mute-2);
+  line-height: 1.55;
+  margin-top: auto;
+  transition: color .3s;
+}
+
+/* ---------- STATS STRIP ---------- */
+.stats-strip {
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  padding: 60px var(--pad-x);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.stats-strip::before {
+  content: "";
+  position: absolute;
+  left: var(--pad-x); right: var(--pad-x);
+  top: 50%;
+  height: 1px;
+  background: var(--ink-line);
+}
+.stat { text-align: center; position: relative; }
+.stat .n {
+  font-family: var(--f-display);
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.03em;
+  color: var(--amber);
+}
+.stat .n sup { font-size: 0.4em; vertical-align: top; margin-left: 4px; color: var(--paper); }
+.stat .l {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+  margin-top: 8px;
+}
+
+/* ---------- INTERACTIVE AGENT DEMO ---------- */
+.demo {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.demo-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.demo-left { display: flex; flex-direction: column; gap: 28px; }
+
+.scenario-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 16px;
+  border: 1px solid var(--ink-line);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: all .25s;
+}
+.pill.active { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.pill:hover:not(.active) { border-color: var(--amber); color: var(--amber); }
+
+/* terminal-style demo */
+.terminal {
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.terminal::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 32px; height: 32px;
+  border-top: 2px solid var(--amber);
+  border-left: 2px solid var(--amber);
+}
+.terminal::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 32px; height: 32px;
+  border-bottom: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+}
+
+.terminal-bar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--ink-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(245,167,32,0.03);
+}
+.terminal-bar .title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+}
+.terminal-bar .dots { display: flex; gap: 6px; }
+.terminal-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-line); display: block; }
+.terminal-bar .dots i:first-child { background: var(--amber); }
+
+.terminal-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.log-line {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: logIn .4s ease forwards;
+}
+.log-line .ts { color: var(--mute-2); flex-shrink: 0; }
+.log-line .tag {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.log-line .tag.sys { background: var(--ink-line); color: var(--mute); }
+.log-line .tag.agent { background: var(--amber); color: var(--ink); }
+.log-line .tag.ok { background: rgba(245,167,32,0.15); color: var(--amber); border: 1px solid var(--amber-dim); }
+.log-line .msg { color: var(--paper); line-height: 1.5; }
+.log-line .msg .hi { color: var(--amber); }
+@keyframes logIn { to { opacity: 1; transform: none; } }
+
+.typing {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--amber);
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 1s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- PRICING ---------- */
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+
+.plan {
+  border: 1px solid var(--ink-line);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--ink-soft);
+  position: relative;
+  transition: transform .35s, border-color .35s;
+}
+.plan:hover { transform: translateY(-6px); border-color: var(--amber); }
+.plan.highlight {
+  background: linear-gradient(180deg, rgba(245,167,32,0.08), var(--ink-soft) 60%);
+  border-color: var(--amber);
+}
+.plan.highlight::before {
+  content: "MOST DEPLOYED";
+  position: absolute;
+  top: -12px; left: 32px;
+  background: var(--amber);
+  color: var(--ink);
+  padding: 5px 12px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.plan-name {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+}
+.plan-price {
+  font-family: var(--f-display);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144;
+}
+.plan-price .unit {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-left: 8px;
+}
+.plan-tag { font-size: 14px; color: rgba(250,250,247,0.7); }
+.plan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.plan-list li {
+  font-size: 14px;
+  color: rgba(250,250,247,0.78);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.plan-list li::before {
+  content: "→";
+  color: var(--amber);
+  flex-shrink: 0;
+}
+.plan-btn {
+  margin-top: auto;
+  padding: 14px;
+  text-align: center;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: all .3s;
+  cursor: pointer;
+}
+.plan-btn:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.plan.highlight .plan-btn { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.plan.highlight .plan-btn:hover { background: var(--paper); border-color: var(--paper); }
+
+/* ---------- FAQ ---------- */
+.faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--ink-line); }
+.faq-item { border-bottom: 1px solid var(--ink-line); }
+.faq-q {
+  width: 100%;
+  padding: 28px 0;
+  background: none;
+  border: none;
+  color: var(--paper);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(18px, 1.8vw, 24px);
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 144;
+  transition: color .3s;
+}
+.faq-q:hover { color: var(--amber); }
+.faq-q .plus {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border: 1px solid var(--ink-line);
+  position: relative;
+  transition: transform .4s, border-color .3s;
+}
+.faq-q:hover .plus { border-color: var(--amber); }
+.faq-q .plus::before, .faq-q .plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  transition: transform .3s;
+}
+.faq-q .plus::before {
+  top: 50%; left: 6px; right: 6px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.faq-q .plus::after {
+  left: 50%; top: 6px; bottom: 6px;
+  width: 1px;
+  transform: translateX(-50%);
+}
+.faq-item.open .faq-q .plus::after { transform: translateX(-50%) rotate(90deg); opacity: 0; }
+.faq-item.open .faq-q { color: var(--amber); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .5s ease;
+}
+.faq-a-inner {
+  padding: 0 0 28px;
+  max-width: 760px;
+  color: rgba(250,250,247,0.7);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 400px; }
+
+/* ---------- CTA BLOCK ---------- */
+.cta-final {
+  text-align: center;
+  padding: clamp(100px, 14vw, 200px) var(--pad-x);
+  position: relative;
+  overflow: hidden;
+}
+.cta-final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, var(--amber-glow), transparent 55%);
+  filter: blur(80px);
+  opacity: 0.6;
+  z-index: 0;
+}
+.cta-final > * { position: relative; z-index: 1; }
+.cta-headline {
+  font-family: var(--f-display);
+  font-size: clamp(44px, 8vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  max-width: 14ch;
+  margin: 0 auto 32px;
+}
+.cta-headline em { font-style: italic; color: var(--amber); font-weight: 300; }
+
+.cta-sub {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  color: rgba(250,250,247,0.68);
+  line-height: 1.6;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--ink-soft);
+  padding: 80px var(--pad-x) 30px;
+  border-top: 1px solid var(--ink-line);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 60px;
+  max-width: 1600px;
+  margin: 0 auto 60px;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 16px; max-width: 360px; }
+.footer-desc { font-size: 14px; color: rgba(250,250,247,0.55); line-height: 1.6; }
+
+.footer-col h5 {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a {
+  color: rgba(250,250,247,0.72);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color .25s;
+}
+.footer-col a:hover { color: var(--amber); }
+
+.footer-bottom {
+  border-top: 1px solid var(--ink-line);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  max-width: 1600px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* giant wordmark */
+.wordmark {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(100px, 24vw, 360px);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(250,250,247,0.15);
+  text-align: center;
+  margin-top: 80px;
+  user-select: none;
+  font-variation-settings: "opsz" 144;
+  overflow: hidden;
+}
+.wordmark span.a { color: var(--amber); -webkit-text-stroke: 0; }
+
+/* ---------- REVEAL ---------- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .burger { display: block; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-right { order: 2; }
+  .section-head { grid-template-columns: 1fr; gap: 24px; }
+  .section-desc { justify-self: start; }
+  .demo-wrap { grid-template-columns: 1fr; }
+  .services-grid .svc-card,
+  .services-grid .svc-card.feature,
+  .services-grid .svc-card.small,
+  .services-grid .svc-card.third,
+  .services-grid .svc-card.wide { grid-column: span 12; min-height: 260px; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing { grid-template-columns: 1fr; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip::before { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 600px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .stats-strip { grid-template-columns: 1fr; gap: 30px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .cap-row { grid-template-columns: 40px 1fr auto; }
+  .cap-desc { grid-column: 2 / 4; padding-top: 8px; }
+  .hero-title { font-size: clamp(44px, 13vw, 80px); }
+}
+
+/* mobile nav panel */
+.mobile-nav {
+  position: fixed;
+  top: 0; right: 0;
+  width: 100%;
+  max-width: 380px;
+  height: 100vh;
+  background: var(--ink);
+  border-left: 1px solid var(--ink-line);
+  z-index: 200;
+  transform: translateX(100%);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  padding: 80px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.mobile-nav.open { transform: none; }
+.mobile-nav a {
+  font-family: var(--f-display);
+  font-size: 32px;
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144;
+}
+.mobile-nav a:hover { color: var(--amber); font-style: italic; }
+.mobile-nav .close {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: none;
+  border: none;
+  color: var(--paper);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.overlay.show { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav" id="nav">
+  <a href="#" class="brand" aria-label="Aduab Technologies home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#f5a720" stroke-width="2.5">
+        <!-- left brace -->
+        <path d="M10 4 Q4 4 4 10 L4 18 Q4 20 2 20 Q4 20 4 22 L4 30 Q4 36 10 36" stroke="#fafaf7" stroke-width="2" fill="none"/>
+        <!-- bulb -->
+        <circle cx="20" cy="16" r="6" fill="none"/>
+        <path d="M17 22 L23 22 M18 25 L22 25" stroke-linecap="round"/>
+        <!-- infinity -->
+        <path d="M17 15.5 Q18.5 13.5 20 15.5 Q21.5 17.5 23 15.5 Q21.5 13.5 20 15.5 Q18.5 17.5 17 15.5" fill="#f5a720" stroke="none"/>
+        <!-- right brace -->
+        <path d="M30 4 Q36 4 36 10 L36 18 Q36 20 38 20 Q36 20 36 22 L36 30 Q36 36 30 36" stroke="#fafaf7" stroke-width="2" fill="none"/>
+      </svg>
+    </span>
+    <span class="brand-name">Adu<span>ab</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#services">Agents</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#demo">Live Demo</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+
+  <a href="#contact" class="nav-cta">Deploy Agents</a>
+  <button class="burger" id="burger" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <line x1="4" y1="8" x2="20" y2="8"/>
+      <line x1="4" y1="16" x2="20" y2="16"/>
+    </svg>
+  </button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<aside class="mobile-nav" id="mobileNav">
+  <button class="close" id="closeNav" aria-label="Close">✕</button>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#services">Agents</a>
+  <a href="#process">Process</a>
+  <a href="#demo">Live Demo</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+</aside>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="top">
+  <div class="hero-amber-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="tag-chip"><span class="dot"></span>AI Workforce · Live 24/7</span>
+        <span class="mono" style="color: var(--mute); font-size:11px; letter-spacing:.12em; text-transform:uppercase;">v04 · 2026 Deployment</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line"><span>Agent teams</span></span>
+        <span class="line"><span>that <span class="it">execute</span></span></span>
+        <span class="line"><span><span class="outline">real</span> work.</span></span>
+      </h1>
+
+      <p class="hero-lede">
+        Aduab builds autonomous agent teams that handle customer service, marketing, and core operations — not just assist humans, but execute complex multi-step work with speed, precision, and round-the-clock availability.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#demo" class="btn-primary"><span>See it working</span><span>→</span></a>
+        <a href="#services" class="btn-ghost">Browse agents</a>
+      </div>
+    </div>
+
+    <!-- right agent panel -->
+    <div class="hero-right">
+      <div class="panel-head">
+        <span>Active fleet</span>
+        <span class="live">Live</span>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 10a7 7 0 0 1 14 0v4a7 7 0 0 1-7 7"/>
+            <path d="M7 14v-4M13 14v-4"/>
+          </svg>
+        </div>
+        <div class="agent-info">
+          <div class="name">Voice Agent · Nora-V4</div>
+          <div class="task">handling inbound support calls</div>
+        </div>
+        <div class="agent-metric"><span class="n">1,284</span>calls / 24h</div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="5" width="18" height="14"/>
+            <path d="M3 7l9 6 9-6"/>
+          </svg>
+        </div>
+        <div class="agent-info">
+          <div class="name">Inbox Operator · Mailen</div>
+          <div class="task">triaging & responding in real-time</div>
+        </div>
+        <div class="agent-metric"><span class="n">812</span>replies sent</div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18M3 12h18"/>
+          </svg>
+        </div>
+        <div class="agent-info">
+          <div class="name">Outreach Engine · Reach-3</div>
+          <div class="task">running multi-channel campaigns</div>
+        </div>
+        <div class="agent-metric"><span class="n">3.7k</span>touches</div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="agent-info">
+          <div class="name">Content Studio · Canvas-X</div>
+          <div class="task">publishing videos & social posts</div>
+        </div>
+        <div class="agent-metric"><span class="n">94</span>assets shipped</div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 20V4M3 20h18M7 16v-6M11 16V8M15 16v-10M19 16v-4"/>
+          </svg>
+        </div>
+        <div class="agent-info">
+          <div class="name">Ad Analyst · Metric-AI</div>
+          <div class="task">optimizing Meta campaigns</div>
+        </div>
+        <div class="agent-metric"><span class="n">+42%</span>ROAS lift</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Voice Agents</span>
+      <span class="alt">Digital Workers</span>
+      <span>24/7 Execution</span>
+      <span class="alt">Multi-step Automation</span>
+      <span>Content at Scale</span>
+      <span class="alt">Outreach Systems</span>
+      <span>Ad Intelligence</span>
+      <span class="alt">Autonomous Workflows</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS STRIP ========== -->
+<div class="stats-strip reveal">
+  <div class="stat">
+    <div class="n" data-count="24">0</div>
+    <div class="l">Hours online / day</div>
+  </div>
+  <div class="stat">
+    <div class="n"><span data-count="97">0</span><sup>%</sup></div>
+    <div class="l">Task completion rate</div>
+  </div>
+  <div class="stat">
+    <div class="n"><span data-count="12">0</span><sup>×</sup></div>
+    <div class="l">Faster than human teams</div>
+  </div>
+  <div class="stat">
+    <div class="n"><span data-count="60">0</span><sup>%</sup></div>
+    <div class="l">Average cost reduction</div>
+  </div>
+</div>
+
+<!-- ========== CAPABILITIES ========== -->
+<section class="section" id="capabilities">
+  <div class="section-head reveal">
+    <div>
+      <div class="marker">What they do</div>
+      <h2 class="section-title" style="margin-top:20px;">
+        Not assistants.<br>
+        <span class="it">Operators.</span>
+      </h2>
+    </div>
+    <p class="section-desc">
+      Each Aduab agent is a trained role, not a chatbot. They take ownership of multi-step workflows end-to-end — research, decide, execute, report — and hand off cleanly to humans only when judgment truly requires it.
+    </p>
+  </div>
+
+  <div class="cap-list reveal">
+    <div class="cap-row" data-cap="1">
+      <div class="cap-num">01 / 05</div>
+      <div class="cap-title">Customer <em>Service</em></div>
+      <div class="cap-desc">Voice and chat agents that resolve tickets, process refunds, escalate edge cases, and maintain a consistent brand voice across every channel.</div>
+      <div class="cap-arrow">↗</div>
+    </div>
+    <div class="cap-row" data-cap="2">
+      <div class="cap-num">02 / 05</div>
+      <div class="cap-title">Outbound <em>Sales</em></div>
+      <div class="cap-desc">Prospect, personalize, and send — agents run email, LinkedIn, and cold-call sequences, book meetings, and log everything to your CRM automatically.</div>
+      <div class="cap-arrow">↗</div>
+    </div>
+    <div class="cap-row" data-cap="3">
+      <div class="cap-num">03 / 05</div>
+      <div class="cap-title">Content <em>Operations</em></div>
+      <div class="cap-desc">Ideate, script, edit, and publish. Video shorts, carousels, blog posts, newsletters — produced on schedule, on brand, across every platform.</div>
+      <div class="cap-arrow">↗</div>
+    </div>
+    <div class="cap-row" data-cap="4">
+      <div class="cap-num">04 / 05</div>
+      <div class="cap-title">Email <em>Management</em></div>
+      <div class="cap-desc">A full inbox operator — triage, draft, reply, schedule follow-ups, and run campaign broadcasts with real-time response handling.</div>
+      <div class="cap-arrow">↗</div>
+    </div>
+    <div class="cap-row" data-cap="5">
+      <div class="cap-num">05 / 05</div>
+      <div class="cap-title">Ads <em>Intelligence</em></div>
+      <div class="cap-desc">Meta ad analysis, creative editing, competitor spy, and optimization. Agents read your performance data and rewrite what isn't converting.</div>
+      <div class="cap-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES / AGENT CATALOG ========== -->
+<section class="section" id="services" style="padding-top:0;">
+  <div class="section-head reveal">
+    <div>
+      <div class="marker">Agent catalog</div>
+      <h2 class="section-title" style="margin-top:20px;">
+        Meet the <span class="it">workforce.</span>
+      </h2>
+    </div>
+    <p class="section-desc">
+      Pre-built agent roles, battle-tested across industries. Deploy one. Deploy a team. Deploy an entire department — we tune each one to your stack, your voice, and your SOPs.
+    </p>
+  </div>
+
+  <div class="services-grid reveal">
+
+    <article class="svc-card feature" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-01</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/>
+            <path d="M4 11a8 8 0 0 0 16 0M12 19v3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">Human-grade conversations, 24/7. Handles inbound and outbound calls with natural voice, memory, and the authority to take real actions on your systems mid-call.</div>
+      <h3 class="svc-title">Voice <em>Agents</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">Inbound</span>
+        <span class="svc-tag">Outbound</span>
+        <span class="svc-tag">Multilingual</span>
+        <span class="svc-tag">CRM sync</span>
+      </div>
+    </article>
+
+    <article class="svc-card small" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-02</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="5" width="18" height="14"/>
+            <path d="M3 7l9 6 9-6M8 14l3-2 3 2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">Full inbox takeover — triage, classify, draft, reply, schedule. Your inbox becomes a zero-state.</div>
+      <h3 class="svc-title">Inbox <em>Operators</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">Gmail</span>
+        <span class="svc-tag">Outlook</span>
+        <span class="svc-tag">Triage</span>
+      </div>
+    </article>
+
+    <article class="svc-card third" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-03</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">End-to-end video shorts: script → footage → edit → caption → publish. Across TikTok, Reels, Shorts, X.</div>
+      <h3 class="svc-title">Video <em>Factory</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">Shorts</span>
+        <span class="svc-tag">Editing</span>
+        <span class="svc-tag">Multi-platform</span>
+      </div>
+    </article>
+
+    <article class="svc-card third" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-04</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">Personalized outbound at impossible scale. Research, write, send, follow up — measured by booked calls.</div>
+      <h3 class="svc-title">Outreach <em>Engine</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">Email</span>
+        <span class="svc-tag">LinkedIn</span>
+        <span class="svc-tag">Sequences</span>
+      </div>
+    </article>
+
+    <article class="svc-card third" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-05</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 20V4M3 20h18M7 16v-6M11 16V8M15 16v-10M19 16v-4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">Reads your Meta ad data, spies on competitors, rewrites underperforming creative, and reports weekly.</div>
+      <h3 class="svc-title">Ad <em>Analyst</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">Meta</span>
+        <span class="svc-tag">Competitor spy</span>
+        <span class="svc-tag">Creative</span>
+      </div>
+    </article>
+
+    <article class="svc-card wide" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-06</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+            <circle cx="19" cy="18" r="2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">Carousels, threads, posts, newsletters — a full editorial calendar executed by agents that understand your brand, audience, and platform norms.</div>
+      <h3 class="svc-title">Social <em>Publisher</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">IG</span>
+        <span class="svc-tag">LinkedIn</span>
+        <span class="svc-tag">X</span>
+        <span class="svc-tag">Threads</span>
+        <span class="svc-tag">Scheduling</span>
+      </div>
+    </article>
+
+    <article class="svc-card small" data-tilt>
+      <div class="svc-head">
+        <div class="svc-id">// AG-07</div>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">Custom-built digital workers for any role — ops, research, admin, reporting. You describe the role; we deploy the agent.</div>
+      <h3 class="svc-title">Custom <em>Digital Workers</em></h3>
+      <div class="svc-tags">
+        <span class="svc-tag">Bespoke</span>
+        <span class="svc-tag">Any role</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section class="process section" id="process" style="max-width:none; padding-top:120px; padding-bottom:0;">
+  <div style="max-width:1600px; margin: 0 auto;">
+    <div class="section-head reveal">
+      <div>
+        <div class="marker">How we deploy</div>
+        <h2 class="section-title" style="margin-top:20px;">
+          Four weeks from<br>
+          <span class="it">call</span> to <span class="it">live.</span>
+        </h2>
+      </div>
+      <p class="section-desc">
+        Our deployment loop is engineered for speed. You meet your agent team on day 28, with clean integrations, validated outputs, and a handover your operations lead can actually run.
+      </p>
+    </div>
+
+    <div class="process-grid reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-label">Week 01 — Audit</div>
+        <div class="step-title">Map the work, surface the repetition.</div>
+        <div class="step-desc">We shadow your team, catalog the workflows, and identify the highest-leverage candidates for autonomous execution.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-label">Week 02 — Design</div>
+        <div class="step-title">Role specs, guardrails, and success metrics.</div>
+        <div class="step-desc">Every agent gets a written charter: what it owns, what it escalates, and how we measure success.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-label">Week 03 — Build</div>
+        <div class="step-title">Wire tools. Train voice. Rehearse.</div>
+        <div class="step-desc">We connect your systems, tune the agent's voice and memory, and run hundreds of dry-runs against real scenarios.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-label">Week 04 — Deploy</div>
+        <div class="step-title">Go live with a safety net.</div>
+        <div class="step-desc">Shadow mode first, then co-pilot, then full autonomy. Dashboards, escalation paths, and a 90-day tuning window included.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DEMO ========== -->
+<section class="demo section" id="demo" style="max-width:none;">
+  <div style="max-width:1600px; margin: 0 auto;">
+    <div class="section-head reveal">
+      <div>
+        <div class="marker">See it working</div>
+        <h2 class="section-title" style="margin-top:20px;">
+          Pick a scenario.<br>
+          Watch the <span class="it">agent execute.</span>
+        </h2>
+      </div>
+      <p class="section-desc">
+        Each scenario below is a real workflow Aduab agents run every day. Tap one and watch the log stream — these are the kinds of tasks your team will stop doing manually.
+      </p>
+    </div>
+
+    <div class="demo-wrap reveal">
+      <div class="demo-left">
+        <div class="scenario-pills" id="scenarioPills">
+          <button class="pill active" data-scenario="refund">Refund handling</button>
+          <button class="pill" data-scenario="outreach">Cold outreach</button>
+          <button class="pill" data-scenario="ads">Ad optimization</button>
+          <button class="pill" data-scenario="content">Content publish</button>
+        </div>
+
+        <div>
+          <h3 class="serif-it" style="font-size: 28px; font-weight: 400; line-height:1.15; letter-spacing:-0.015em; margin-bottom: 14px;" id="scenarioTitle">
+            Customer requests a refund for a damaged order.
+          </h3>
+          <p id="scenarioDesc" style="color: rgba(250,250,247,0.68); font-size: 15px; line-height: 1.6;">
+            Voice agent verifies identity, pulls the order, reads photo evidence, approves the refund against policy, triggers a replacement shipment, and logs the case — all in under 90 seconds, while the customer stays on the line.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:28px; font-family: var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.12em; color: var(--mute);">
+          <div>
+            <div style="color:var(--amber); font-size: 22px; font-family: var(--f-display); font-weight:500; letter-spacing:-.02em;" id="statTime">00:47</div>
+            <div>Time to resolve</div>
+          </div>
+          <div>
+            <div style="color:var(--amber); font-size: 22px; font-family: var(--f-display); font-weight:500; letter-spacing:-.02em;" id="statSteps">7</div>
+            <div>Steps executed</div>
+          </div>
+          <div>
+            <div style="color:var(--amber); font-size: 22px; font-family: var(--f-display); font-weight:500; letter-spacing:-.02em;" id="statCost">$0.31</div>
+            <div>Agent cost</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="title" id="terminalTitle">aduab // agent-nora-v4</span>
+          <span class="dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="terminal-body" id="terminalBody">
+          <!-- logs injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICING ========== -->
+<section class="section" id="pricing">
+  <div class="section-head reveal">
+    <div>
+      <div class="marker">Deployment tiers</div>
+      <h2 class="section-title" style="margin-top:20px;">
+        Pick your<br>
+        <span class="it">workforce size.</span>
+      </h2>
+    </div>
+    <p class="section-desc">
+      Each tier includes the deploy, tune, and monitor stack. Per-agent pricing is transparent — you pay for running agents, not seats or dashboards.
+    </p>
+  </div>
+
+  <div class="pricing reveal">
+
+    <article class="plan">
+      <div class="plan-name">// Starter</div>
+      <div class="plan-price">$3.9k<span class="unit">/mo</span></div>
+      <p class="plan-tag">Single role, single workflow. Perfect for validating before scale.</p>
+      <ul class="plan-list">
+        <li>1 deployed agent (any role)</li>
+        <li>2 integrations (CRM, email, etc.)</li>
+        <li>Business-hours monitoring</li>
+        <li>Monthly performance review</li>
+        <li>Standard voice model</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Start small</a>
+    </article>
+
+    <article class="plan highlight">
+      <div class="plan-name">// Team</div>
+      <div class="plan-price">$9.4k<span class="unit">/mo</span></div>
+      <p class="plan-tag">A coordinated agent team covering an entire function — support, sales, or content.</p>
+      <ul class="plan-list">
+        <li>Up to 5 deployed agents</li>
+        <li>Unlimited integrations</li>
+        <li>24/7 execution + monitoring</li>
+        <li>Weekly tuning cycles</li>
+        <li>Premium voice + memory stack</li>
+        <li>Dedicated success engineer</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Scale up</a>
+    </article>
+
+    <article class="plan">
+      <div class="plan-name">// Enterprise</div>
+      <div class="plan-price">Custom<span class="unit">/contact</span></div>
+      <p class="plan-tag">Agent departments, private deployments, SOC-2 environments, custom models.</p>
+      <ul class="plan-list">
+        <li>Unlimited agents & orchestration</li>
+        <li>Private cloud / on-prem option</li>
+        <li>Custom-trained role models</li>
+        <li>SOC-2 / HIPAA deployments</li>
+        <li>Embedded engineering team</li>
+        <li>SLA-backed uptime</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Talk to us</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="section" id="faq" style="padding-top:0;">
+  <div class="section-head reveal">
+    <div>
+      <div class="marker">Questions we hear often</div>
+      <h2 class="section-title" style="margin-top:20px;">
+        The <span class="it">honest</span><br>
+        answers.
+      </h2>
+    </div>
+    <p class="section-desc">
+      We've deployed agents across dozens of businesses. Here's what you'll want to know before we start.
+    </p>
+  </div>
+
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <button class="faq-q">How is this different from using ChatGPT or a chatbot?<span class="plus"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Chatbots suggest. Aduab agents <strong>act</strong>. They have persistent memory, real tool access to your CRM / inbox / ad accounts / publishing tools, and clear authority to execute multi-step tasks — issue a refund, send a campaign, publish a video, book a demo — without needing a human to copy-paste anything.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What happens when an agent hits a situation it can't handle?<span class="plus"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Every agent has a written escalation charter. Edge cases get routed to the right human with full context attached — the transcript, the decision path, the recommended action. No cold handoffs.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can you plug into our existing stack?<span class="plus"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Yes. We build on top of Salesforce, HubSpot, Zendesk, Intercom, Gmail, Outlook, Slack, Meta Ads Manager, Shopify, and dozens more. If it has an API or we can reach it with a browser, we can wire an agent to it.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What about data security and compliance?<span class="plus"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Enterprise deployments are SOC-2 ready, support private cloud or on-prem installation, and run on custom-trained models when regulatory requirements demand it. We sign DPAs. We don't train on your data. Ever.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How fast can we actually go live?<span class="plus"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">Single-role deployments are typically live in 3–4 weeks. Full team deployments (5+ agents) take 6–8 weeks. We run a structured audit → design → build → deploy loop so there are no surprises at go-live.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Will this replace our people?<span class="plus"></span></button>
+      <div class="faq-a"><div class="faq-a-inner">It replaces the <em>repetitive</em> work your people shouldn't be doing. In practice, teams we work with shift humans to higher-value judgment, strategy, and relationship work — while agents own the grind. The math usually favors keeping your best people and letting agents handle the volume they can't.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta-final" id="contact">
+  <div class="marker reveal" style="justify-content:center; display:inline-flex; margin-bottom: 28px;">Ready to deploy</div>
+  <h2 class="cta-headline reveal">
+    Hire your first <em>agent</em> this month.
+  </h2>
+  <p class="cta-sub reveal">
+    Book a 30-minute call. We'll map one workflow your team shouldn't be doing by hand and show you what it looks like automated.
+  </p>
+  <div class="reveal" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+    <a href="mailto:hello@aduab.com" class="btn-primary"><span>Book a demo</span><span>→</span></a>
+    <a href="#services" class="btn-ghost">Browse the catalog</a>
+  </div>
+
+  <div class="wordmark reveal" aria-hidden="true">Adu<span class="a">ab</span></div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand" style="color:var(--paper);">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#f5a720" stroke-width="2.5">
+            <path d="M10 4 Q4 4 4 10 L4 18 Q4 20 2 20 Q4 20 4 22 L4 30 Q4 36 10 36" stroke="#fafaf7" stroke-width="2" fill="none"/>
+            <circle cx="20" cy="16" r="6" fill="none"/>
+            <path d="M17 22 L23 22 M18 25 L22 25" stroke-linecap="round"/>
+            <path d="M17 15.5 Q18.5 13.5 20 15.5 Q21.5 17.5 23 15.5 Q21.5 13.5 20 15.5 Q18.5 17.5 17 15.5" fill="#f5a720" stroke="none"/>
+            <path d="M30 4 Q36 4 36 10 L36 18 Q36 20 38 20 Q36 20 36 22 L36 30 Q36 36 30 36" stroke="#fafaf7" stroke-width="2" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-name">Adu<span>ab</span></span>
+      </a>
+      <p class="footer-desc">Autonomous agent teams for customer service, marketing, and core operations. Built to run the work, not just assist with it.</p>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <span class="svc-tag">hello@aduab.com</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Agents</h5>
+      <ul>
+        <li><a href="#services">Voice agents</a></li>
+        <li><a href="#services">Inbox operators</a></li>
+        <li><a href="#services">Outreach engine</a></li>
+        <li><a href="#services">Content studio</a></li>
+        <li><a href="#services">Ad analyst</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#process">Our process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Elsewhere</h5>
+      <ul>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">X / Twitter</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Aduab Technologies · All rights reserved</span>
+    <span>Built by agents, for agents · v04.2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Nav scroll state ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ---------- Mobile nav ---------- */
+const burger = document.getElementById('burger');
+const mobileNav = document.getElementById('mobileNav');
+const overlay = document.getElementById('overlay');
+const closeNav = document.getElementById('closeNav');
+const openM = () => { mobileNav.classList.add('open'); overlay.classList.add('show'); };
+const closeM = () => { mobileNav.classList.remove('open'); overlay.classList.remove('show'); };
+burger.addEventListener('click', openM);
+closeNav.addEventListener('click', closeM);
+overlay.addEventListener('click', closeM);
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeM));
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Stat counter ---------- */
+const countEls = document.querySelectorAll('[data-count]');
+const countIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.count, 10);
+    let v = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const tick = () => {
+      v += step;
+      if (v >= target) { el.textContent = target; return; }
+      el.textContent = v;
+      requestAnimationFrame(tick);
+    };
+    tick();
+    countIO.unobserve(el);
+  });
+}, { threshold: 0.4 });
+countEls.forEach(el => countIO.observe(el));
+
+/* ---------- Service card hover spotlight ---------- */
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-q');
+  btn.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ---------- Demo terminal ---------- */
+const scenarios = {
+  refund: {
+    title: 'Customer requests a refund for a damaged order.',
+    desc: 'Voice agent verifies identity, pulls the order, reads photo evidence, approves the refund against policy, triggers a replacement shipment, and logs the case — all in under 90 seconds, while the customer stays on the line.',
+    termTitle: 'aduab // agent-nora-v4',
+    stats: { time: '00:47', steps: '7', cost: '$0.31' },
+    logs: [
+      { ts: '00:00', tag: 'sys', cls: 'sys', msg: 'Incoming call · +1 (415) ***-2841 · routing to Nora-V4' },
+      { ts: '00:03', tag: 'agent', cls: 'agent', msg: 'Greeting customer · verifying identity via order email' },
+      { ts: '00:08', tag: 'agent', cls: 'agent', msg: 'Order <span class="hi">#84219</span> retrieved from Shopify · status: delivered · value: $129.00' },
+      { ts: '00:14', tag: 'agent', cls: 'agent', msg: 'Customer describes damage · requesting photo to SMS link' },
+      { ts: '00:22', tag: 'agent', cls: 'agent', msg: 'Photo received · vision check: <span class="hi">damage confirmed</span> (confidence 0.94)' },
+      { ts: '00:31', tag: 'agent', cls: 'agent', msg: 'Policy check: eligible for refund + replacement · within 30-day window' },
+      { ts: '00:39', tag: 'agent', cls: 'agent', msg: 'Issuing refund · Stripe TX <span class="hi">re_1Nx7H</span> · replacement shipped via ShipStation' },
+      { ts: '00:47', tag: 'ok', cls: 'ok', msg: 'Case closed · CSAT survey queued · logged to Zendesk #44192' },
+    ]
+  },
+  outreach: {
+    title: 'Run a 50-prospect outreach campaign with personalization.',
+    desc: 'Outreach engine researches each prospect, writes a unique first-touch email grounded in their recent public activity, sends from the warmest inbox, and queues the two follow-ups before a human has finished their coffee.',
+    termTitle: 'aduab // agent-reach-3',
+    stats: { time: '04:12', steps: '150', cost: '$2.40' },
+    logs: [
+      { ts: '00:00', tag: 'sys', cls: 'sys', msg: 'Loading prospect list · <span class="hi">50 contacts</span> from HubSpot segment: Series A SaaS CMOs' },
+      { ts: '00:08', tag: 'agent', cls: 'agent', msg: 'Enriching profiles · LinkedIn + recent posts + funding news' },
+      { ts: '00:34', tag: 'agent', cls: 'agent', msg: 'Drafting 50 personalized openers · tone: warm, consultative' },
+      { ts: '01:02', tag: 'agent', cls: 'agent', msg: 'Deliverability check · rotating across 3 warmed inboxes · throttling to 12/hour' },
+      { ts: '01:10', tag: 'agent', cls: 'agent', msg: 'Sent batch 1 · <span class="hi">18 emails</span> · skipping 2 (recently contacted)' },
+      { ts: '02:44', tag: 'agent', cls: 'agent', msg: 'Sent batch 2 · <span class="hi">20 emails</span>' },
+      { ts: '04:12', tag: 'ok', cls: 'ok', msg: '50/50 sent · follow-up sequence armed · CRM updated · report queued' },
+    ]
+  },
+  ads: {
+    title: 'Weekly Meta ad optimization on a $40k creative spend.',
+    desc: 'Metric-AI reviews the week, surfaces the 3 underperforming ad sets, drafts replacement creative based on competitor angles, and hands you a 2-page memo with the budget reallocation ready to approve.',
+    termTitle: 'aduab // agent-metric-ai',
+    stats: { time: '02:38', steps: '14', cost: '$0.88' },
+    logs: [
+      { ts: '00:00', tag: 'sys', cls: 'sys', msg: 'Pulling Meta Ads · account <span class="hi">ACT_8821</span> · last 7 days · spend $40,218' },
+      { ts: '00:12', tag: 'agent', cls: 'agent', msg: 'Benchmarking vs last 4 weeks · flagging CPA drift on 3 ad sets' },
+      { ts: '00:28', tag: 'agent', cls: 'agent', msg: 'Competitor scan · 47 active ads analyzed across 6 rivals · top angle: <span class="hi">speed-to-value</span>' },
+      { ts: '00:51', tag: 'agent', cls: 'agent', msg: 'Drafting 6 replacement hooks · 3 video / 3 static · aligned to your brand voice' },
+      { ts: '01:34', tag: 'agent', cls: 'agent', msg: 'Creative rendered · preview links generated · memo compiled' },
+      { ts: '02:38', tag: 'ok', cls: 'ok', msg: 'Memo delivered to Slack #growth · budget reallocation pending your approval' },
+    ]
+  },
+  content: {
+    title: 'Ship a 5-post LinkedIn + 3-short video week.',
+    desc: 'Canvas-X turns your weekly product update into a full content slate — scripted, designed, captioned, scheduled, and published across every channel you run. You review once; it ships.',
+    termTitle: 'aduab // agent-canvas-x',
+    stats: { time: '07:15', steps: '22', cost: '$1.90' },
+    logs: [
+      { ts: '00:00', tag: 'sys', cls: 'sys', msg: 'Ingesting weekly product update · 3 source docs · brand voice loaded' },
+      { ts: '00:18', tag: 'agent', cls: 'agent', msg: 'Angle mining · 14 candidate hooks · selecting top 8 for calendar' },
+      { ts: '01:02', tag: 'agent', cls: 'agent', msg: 'LinkedIn posts drafted · 5/5 · scheduled Tue–Fri at 9:15 AM local' },
+      { ts: '02:30', tag: 'agent', cls: 'agent', msg: 'Video shorts · scripting, b-roll, voice-over generation in progress' },
+      { ts: '05:48', tag: 'agent', cls: 'agent', msg: '3 shorts rendered · captions burned in · thumbnails generated' },
+      { ts: '06:45', tag: 'agent', cls: 'agent', msg: 'Queued to TikTok + Reels + Shorts · publishing windows staggered' },
+      { ts: '07:15', tag: 'ok', cls: 'ok', msg: '8/8 assets shipped · preview links in your inbox · analytics will auto-report Fri' },
+    ]
+  }
+};
+
+const pills = document.querySelectorAll('#scenarioPills .pill');
+const termBody = document.getElementById('terminalBody');
+const termTitle = document.getElementById('terminalTitle');
+const sTitle = document.getElementById('scenarioTitle');
+const sDesc = document.getElementById('scenarioDesc');
+const stTime = document.getElementById('statTime');
+const stSteps = document.getElementById('statSteps');
+const stCost = document.getElementById('statCost');
+
+let runTimer = null;
+
+function playScenario(key) {
+  const s = scenarios[key];
+  if (!s) return;
+  if (runTimer) { runTimer.forEach(t => clearTimeout(t)); runTimer = null; }
+  sTitle.textContent = s.title;
+  sDesc.textContent = s.desc;
+  termTitle.textContent = s.termTitle;
+  stTime.textContent = s.stats.time;
+  stSteps.textContent = s.stats.steps;
+  stCost.textContent = s.stats.cost;
+  termBody.innerHTML = '';
+
+  runTimer = [];
+  s.logs.forEach((log, i) => {
+    const t = setTimeout(() => {
+      const line = document.createElement('div');
+      line.className = 'log-line';
+      line.style.animationDelay = '0ms';
+      line.innerHTML = `
+        <span class="ts">[${log.ts}]</span>
+        <span class="tag ${log.cls}">${log.tag}</span>
+        <span class="msg">${log.msg}</span>
+      `;
+      termBody.appendChild(line);
+      // keep scroll anchored
+      termBody.scrollTop = termBody.scrollHeight;
+    }, i * 650);
+    runTimer.push(t);
+  });
+}
+
+pills.forEach(p => p.addEventListener('click', () => {
+  pills.forEach(x => x.classList.remove('active'));
+  p.classList.add('active');
+  playScenario(p.dataset.scenario);
+}));
+
+/* autoplay first scenario when it scrolls into view */
+const demoIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      playScenario('refund');
+      demoIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.35 });
+demoIO.observe(document.getElementById('demo'));
+
+/* ---------- Capability rows → jump to services ---------- */
+document.querySelectorAll('.cap-row').forEach(row => {
+  row.addEventListener('click', () => {
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
